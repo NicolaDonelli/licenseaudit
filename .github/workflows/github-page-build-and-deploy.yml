@@ -17,7 +17,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v2.2.2
         with:
-          python-version: '{{PYTHON_VERSION}}'
+          python-version: '3.9'
           architecture: x64
 
       - name: Compile Requirements
@@ -41,4 +41,3 @@ jobs:
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
           commit_message: "${{ github.ref_name }} - ${{ github.event.head_commit.message }}"
-

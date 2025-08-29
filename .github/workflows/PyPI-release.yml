@@ -17,7 +17,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v2.2.2
         with:
-          python-version: '{{PYTHON_VERSION}}'
+          python-version: '3.9'
 
       - name: Check typing, linting, formatting and run unit-tests
         run: make checks
@@ -29,8 +29,8 @@ jobs:
 
       - name: Add version to environment vars
         run: |
-          VERSION=$(${PYTHON} -c "from importlib.metadata import version;print(version('{{PROJECT_NAME}}'))")
-          NAME={{PROJECT_NAME}}
+          VERSION=$(${PYTHON} -c "from importlib.metadata import version;print(version('licenseaudit'))")
+          NAME=licenseaudit
           echo "VERSION=$VERSION" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
 

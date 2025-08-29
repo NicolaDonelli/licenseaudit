@@ -19,13 +19,12 @@ From pypi server
 
 .. code-block:: bash
 
-    pip install {{PROJECT_NAME}}
+    pip install licenseaudit
 
 From source
 
 .. code-block:: bash
 
-    git clone {{GITHUB_REPO}}
-    cd "$(basename "{{GITHUB_REPO}}" .git)"
+    git clone https://github.com/NicolaDonelli/licenseaudit.git
+    cd "$(basename "https://github.com/NicolaDonelli/licenseaudit.git" .git)"
     make install
-

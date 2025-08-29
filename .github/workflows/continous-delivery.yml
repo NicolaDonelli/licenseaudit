@@ -17,7 +17,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v2.2.2
         with:
-          python-version: '{{PYTHON_VERSION}}'
+          python-version: '3.9'
 
       - name: Build source and binary distributions
         shell: bash -l {0}
@@ -27,7 +27,7 @@ jobs:
 
       - name: Add version to environment vars
         run: |
-          PROJECT_VERSION=$(python -c "from importlib.metadata import version ;print(version('{{PROJECT_NAME}}'))")
+          PROJECT_VERSION=$(python -c "from importlib.metadata import version ;print(version('licenseaudit'))")
           echo "PROJECT_VERSION=$PROJECT_VERSION" >> $GITHUB_ENV
 
       - name: Check if tag version matches project version
@@ -52,7 +52,7 @@ jobs:
           )
           while IFS= read -d $'\0' -r file ; do
             if [[ "${file}" =~ .*".py" ]]; then files=("${files[@]}" "$file"); fi;
-          done < <(find {{SRC}} -print0)
+          done < <(find licenseaudit -print0)
 
           for file in "${files[@]}" ; do
             if [ ! -f "${DIR}/${file}" ]; then echo "Missing ${file}"; exit 1; fi
@@ -63,9 +63,9 @@ jobs:
       - name: Check typing, linting and formatting
         run: |
           python -m pip install -r requirements/requirements_dev.txt
-          python -m black {{SRC}} tests
-          flake8 {{SRC}} tests
-          mypy --install-types --non-interactive --follow-imports silent {{SRC}} tests
+          python -m black licenseaudit tests
+          flake8 licenseaudit tests
+          mypy --install-types --non-interactive --follow-imports silent licenseaudit tests
           python -m pytest
 
       - name: Release Notes
@@ -81,8 +81,8 @@ jobs:
         with:
           body_path: ".github/RELEASE-TEMPLATE.md"
           files: |
-            dist/{{PROJECT_NAME}}-${{env.PROJECT_VERSION}}-py3-none-any.whl
-            dist/{{PROJECT_NAME}}-${{env.PROJECT_VERSION}}.tar.gz
+            dist/licenseaudit-${{env.PROJECT_VERSION}}-py3-none-any.whl
+            dist/licenseaudit-${{env.PROJECT_VERSION}}.tar.gz
 
       - name: Publish distribution to Test PyPI
         uses: pypa/gh-action-pypi-publish@master
@@ -96,7 +96,7 @@ jobs:
           mkdir pkgs
           make uninstall
           sleep 5m
-          python -m pip download --index-url https://test.pypi.org/simple/ --no-deps --dest pkgs {{PROJECT_NAME}}==${{env.PROJECT_VERSION}}
+          python -m pip download --index-url https://test.pypi.org/simple/ --no-deps --dest pkgs licenseaudit==${{env.PROJECT_VERSION}}
           python -m pip install $(ls -rt  pkgs/* | tail -1)
           python -m pip install pytest pytest-cov mongomock
           python -m pytest
@@ -110,6 +110,4 @@ jobs:
           password: ${{ secrets.PYPI_TOKEN }}
 
       - name: Build the Docker image
-        run: docker build . --file Dockerfile --tag {{PROJECT_NAME}}:${{env.PROJECT_VERSION}}
-
-
+        run: docker build . --file Dockerfile --tag licenseaudit:${{env.PROJECT_VERSION}}

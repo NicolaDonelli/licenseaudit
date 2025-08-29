@@ -1,20 +1,20 @@
 # syntax=docker/dockerfile:1
 
-ARG PY_VERSION={{PYTHON_VERSION}}
+ARG PY_VERSION=3.9
 FROM python:${PY_VERSION}-buster
 ARG PKG_VERSION
 
-WORKDIR /{{PROJECT_NAME}}
+WORKDIR /licenseaudit
 
 # RUN apt-get update && apt-get upgrade -y && apt-get install make git gcc libpq-dev -y --no-install-recommends
 
 COPY LICENSE MANIFEST.in pyproject.toml README.md Makefile ./
 COPY sphinx sphinx
-COPY {{SRC}} {{SRC}}
+COPY licenseaudit licenseaudit
 COPY tests tests
 
 RUN addgroup --system tester && adduser --system --group tester
-RUN chown -R tester:tester /{{PROJECT_NAME}}
+RUN chown -R tester:tester /licenseaudit
 
 # change to the tester user: switch to a non-root user is a best practice.
 USER tester

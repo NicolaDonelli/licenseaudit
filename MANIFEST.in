@@ -3,4 +3,4 @@ include LICENSE
 include requirements/requirements.txt
 include pyproject.toml
 recursive-exclude * *.py[co]
-include {{SRC}}/py.typed
+include licenseaudit/py.typed

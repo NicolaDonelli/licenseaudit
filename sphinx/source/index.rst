@@ -1,8 +1,8 @@
-.. {{PROJECT_NAME}} documentation master file as created by sphinx-quickstart.
+.. licenseaudit documentation master file as created by sphinx-quickstart.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Welcome to {{PROJECT_NAME}} documentation!
+Welcome to licenseaudit documentation!
 ==============================================
 
 .. toctree::

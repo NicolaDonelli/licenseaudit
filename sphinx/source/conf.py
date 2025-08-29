@@ -18,8 +18,8 @@ BASE_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..
 
 # -- Project information -----------------------------------------------------
 
-project = '{{PROJECT_NAME}}'
-package_dir = '{{SRC}}'
+project = 'licenseaudit'
+package_dir = 'licenseaudit'
 author_str = '3rdPlace s.r.l.'
 copyright = str(date.today().year) + ', ' + author_str
 

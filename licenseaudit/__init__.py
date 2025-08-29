@@ -1,4 +1,4 @@
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError, version, files, PackagePath
 
 try:
     __version__ = version(__package__)

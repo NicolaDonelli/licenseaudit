@@ -1,28 +1,36 @@
 [project]
-name = "{{PROJECT_NAME}}"
+name = "licenseaudit"
 authors = [
     {name = "Nicola Donelli", email = "nicoladonelli87@gmail.com"}
 ]
-description = "{{PROJECT_DESCRIPTION}}"
+description = "Check the compatibility between the licenses of the project and its dependencies"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
 license = {text = "MIT"}
-requires-python = ">={{PYTHON_VERSION}}"
+requires-python = ">=3.9,<4.0"
 dynamic = ["version"]
 dependencies = [
+    "pydantic>=2.9",
+    "requests>=2.32.3",
+    "requirements-parser>=0.11.0",
     "tomli>=2.0.1",
     "typing-extensions>=4.0"
 ]
+
+[project.optional-dependencies]
+uv = ["uv>=0.6.8"]
+# rich = ["rich>=13.9.4"]
+# markdown = ["markdown>=3.7"]
 
 [project.readme]
 file = "README.md"
 content-type = "text/markdown"
 
 [project.urls]
-Homepage = "{{GITHUB_REPO}}"
+Homepage = "https://github.com/NicolaDonelli/licenseaudit.git"
 
 [dependency-groups]
 base = [
@@ -71,6 +79,9 @@ exclude = [
     "bin*",
 ]
 
+[tool.poetry]
+version = "1.0"
+
 [tool.setuptools_scm]
 version_scheme = "no-guess-dev"
 
@@ -79,7 +90,7 @@ cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true 
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--doctest-modules --cov=./{{SRC}}"
+addopts = "--doctest-modules --cov=./licenseaudit"
 log_cli = 1
 log_cli_level = "info"
 log_format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
@@ -93,11 +104,11 @@ skip_covered = true
 [tool.coverage.run]
 branch = true
 omit = [
-    "{{SRC}}/__init__.py",
+    "licenseaudit/__init__.py",
 ]
 
 [tool.ruff]
-include = ["pyproject.toml", "{{SRC}}/**/*.py", "tests/**/*.py"]
+include = ["pyproject.toml", "licenseaudit/**/*.py", "tests/**/*.py"]
 line-length = 88 # Same as Black.
 indent-width = 4 # Same as Black.
 target-version = "py311"
@@ -135,18 +146,18 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
-"{{SRC}}/__init__.py" = ["E722"]
+"licenseaudit/__init__.py" = ["E722"]
 'tests/**/*.py' = ["D"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 7
 
 [tool.ruff.lint.isort]
-known-first-party = ['{{SRC}}','tests']
+known-first-party = ['licenseaudit','tests']
 
 [tool.sphinx]
-package_dir = "{{SRC}}"
-name = "{{PROJECT_NAME}}"
+package_dir = "licenseaudit"
+name = "licenseaudit"
 
 [tool.licensecheck]
 using = "requirements:requirements/requirements.txt"
@@ -165,7 +176,7 @@ check-yield-types = false
 check-style-mismatch = true
 
 [tool.mypy]
-packages = ["{{SRC}}", "tests"]
+packages = ["licenseaudit", "tests"]
 explicit_package_bases = true
 namespace_packages = true
 follow_imports = "silent"
@@ -184,7 +195,7 @@ strict_equality = false
 [tool.git-cliff.changelog]
 header = """
 # Changelog\n
-All notable changes to project '{{PROJECT_NAME}}' will be documented in this file.
+All notable changes to project 'licenseaudit' will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n

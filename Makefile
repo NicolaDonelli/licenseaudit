@@ -7,7 +7,7 @@ SHELL = /bin/bash
 # This is most often used to store functions
 .PHONY = help
 
-src := {{SRC}}
+src := licenseaudit
 files := $(shell find . -name "*.py")
 doc_files := $(shell find sphinx -name "*.*")
 
